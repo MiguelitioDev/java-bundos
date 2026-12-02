@@ -1,8 +1,5 @@
--- UniRota — Banco de dados (Supabase/PostgreSQL)
--- Responsável: Rafaele
---
--- Ordem de execução: 01-tabelas.sql -> 02-politicas.sql -> 03-dados.sql
--- Rode tudo no SQL Editor do Supabase, num projeto vazio.
+-- UniRota — estrutura do banco (Supabase/PostgreSQL)
+-- Execução: 01-tabelas.sql, 02-politicas.sql, 03-dados.sql, nesta ordem.
 
 -- =========================================================
 -- perfis
@@ -12,10 +9,9 @@ create table if not exists public.perfis (
   papel text not null default 'passageiro' check (papel in ('passageiro', 'motorista'))
 );
 
--- Gatilho: cria a linha em perfis quando alguém se cadastra (auth.users).
--- Padrão oficial do Supabase para o "handle_new_user trigger":
--- função security definer, dono com privilégio para contornar o RLS de perfis,
--- disparada depois do insert em auth.users.
+-- Cria o perfil ao cadastrar (padrão Supabase "handle_new_user"): função
+-- security definer para contornar o RLS de perfis a partir de um gatilho
+-- em auth.users.
 create or replace function public.handle_new_user()
 returns trigger
 language plpgsql
@@ -66,8 +62,7 @@ create table if not exists public.linha_paradas (
   parada_id text not null references public.paradas (id) on delete cascade,
   ordem int not null,
   primary key (linha_id, ordem),
-  -- extra além do pedido no guia: impede a mesma parada duplicada na mesma linha
-  unique (linha_id, parada_id)
+  unique (linha_id, parada_id) -- evita a mesma parada duplicada na linha
 );
 
 -- =========================================================
@@ -78,11 +73,12 @@ create table if not exists public.veiculos (
   linha_id text not null references public.linhas (id) on delete cascade,
   nome text not null,
   tipo text not null check (tipo in ('onibus', 'carrinho')),
-  -- nulos até o motorista enviar a primeira posição
   lat double precision,
   lng double precision,
   em_movimento boolean,
   atualizado_em timestamptz
+  -- lat, lng, em_movimento e atualizado_em ficam nulos até o motorista
+  -- enviar a primeira posição
 );
 
 -- =========================================================
@@ -118,7 +114,7 @@ create table if not exists public.favoritos (
   )
 );
 
--- "sem repetidos": só um favorito por (usuário, linha) e por (usuário, parada)
+-- um favorito por (usuário, linha) e por (usuário, parada)
 create unique index if not exists idx_favoritos_unico_linha
   on public.favoritos (user_id, linha_id) where linha_id is not null;
 
@@ -143,17 +139,16 @@ create table if not exists public.corridas (
   constraint corridas_origem_destino_diferentes check (origem_id <> destino_id)
 );
 
--- "um chamado ativo por pessoa" — exatamente como no guia
+-- um chamado ativo (aguardando ou aceita) por usuário
 create unique index if not exists idx_corridas_uma_ativa_por_usuario
   on public.corridas (user_id) where status in ('aguardando', 'aceita');
 
 create index if not exists idx_corridas_motorista on public.corridas (motorista_id);
 create index if not exists idx_corridas_status on public.corridas (status);
 
--- Observação (não é restrição de banco, está fora do escopo do guia):
--- o contrato da API diz que origem/destino de uma corrida são paradas do módulo
--- interno. Isso não dá para expressar num CHECK simples (exigiria consultar outra
--- tabela); a validação fica a cargo da API do Ricardo.
+-- Origem/destino deveriam ser paradas do módulo interno; não dá para
+-- expressar isso num check sem consultar outra tabela, então a validação
+-- fica a cargo da API.
 
 -- =========================================================
 -- avaliacoes

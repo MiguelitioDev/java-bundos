@@ -1,16 +1,10 @@
--- UniRota — Dados iniciais (demonstração/fictícios)
--- Responsável: Rafaele
--- Gerado a partir de Rafaele/dados-iniciais.json
+-- UniRota — dados iniciais (demonstração)
+-- Gerado a partir de dados-iniciais.json. Rodar como dono do banco
+-- (fora do RLS de 02-politicas.sql), na ordem: paradas, linhas,
+-- linha_paradas, veiculos, horarios.
 --
--- Rode depois de 01-tabelas.sql e 02-politicas.sql, como o dono do banco
--- (SQL Editor do Supabase), que não está sujeito ao RLS de 02-politicas.sql.
---
--- Ordem: paradas, linhas, linha_paradas, veiculos, horarios.
---
--- Contagens esperadas: 19 paradas, 5 linhas, 25 linha_paradas, 5 veiculos, 1113 horarios.
---
--- Fictícios: antes do teste com o público, trocar pelas paradas e
--- trajetos reais do carrinho no campus (ver Rafaele/README.md).
+-- Dados fictícios: trocar pelas paradas e trajetos reais do carrinho
+-- antes do teste com o público.
 
 -- =========================================================
 -- paradas (19)
@@ -81,8 +75,8 @@ on conflict (linha_id, ordem) do nothing;
 
 -- =========================================================
 -- veiculos (5)
--- lat, lng, em_movimento e atualizado_em ficam nulos: só aparecem
--- quando um motorista enviar a posição.
+-- lat, lng, em_movimento e atualizado_em ficam nulos até o motorista
+-- enviar a posição
 -- =========================================================
 insert into public.veiculos (id, linha_id, nome, tipo, lat, lng, em_movimento, atualizado_em) values
   ('onibus-1', 'd01', 'Ônibus demo', 'onibus', null, null, null, null),
@@ -94,9 +88,8 @@ on conflict (id) do nothing;
 
 -- =========================================================
 -- horarios (1113)
--- Sem on conflict: não há uma chave de negócio única declarada em
--- 01-tabelas.sql para horarios (só o id identity). Rodar uma vez, em
--- projeto vazio, como previsto em "Pronto quando" do guia.
+-- sem on conflict: não há chave de negócio única para horarios além do
+-- id identity; rodar uma vez, em projeto vazio
 -- =========================================================
 insert into public.horarios (linha_id, parada_id, hora, dias) values
   ('d01', 'ext-aldeota', '06:20', array[1,2,3,4,5]::smallint[]),
