@@ -1,13 +1,9 @@
--- UniRota — Políticas de RLS (Supabase/PostgreSQL)
--- Responsável: Rafaele
---
--- Rode depois de 01-tabelas.sql e antes de 03-dados.sql.
---
--- Regra geral deste arquivo: quando uma tabela não tem política para um
--- comando (select/insert/update/delete), esse comando fica bloqueado para
--- anon/authenticated, porque o RLS nega por padrão quando não há política
--- permissiva. Isso é usado de propósito nas tabelas "só leitura" e em
--- perfis/avaliacoes, em vez de escrever políticas que sempre dão "false".
+-- UniRota — políticas de RLS (Supabase/PostgreSQL)
+
+-- Tabela sem política para um comando (select/insert/update/delete) fica
+-- com esse comando bloqueado para anon/authenticated: o RLS nega por
+-- padrão quando não há política permissiva. Usado de propósito nas
+-- tabelas só-leitura e em perfis/avaliacoes, em vez de políticas "false".
 
 alter table public.perfis enable row level security;
 alter table public.linhas enable row level security;
@@ -21,8 +17,7 @@ alter table public.avaliacoes enable row level security;
 
 -- =========================================================
 -- linhas, paradas, linha_paradas, horarios
--- anon e authenticated leem. Ninguém escreve (nenhuma política de
--- insert/update/delete abaixo — ver regra geral no topo do arquivo).
+-- leitura pública, sem escrita
 -- =========================================================
 create policy "linhas_select_todos" on public.linhas
   for select to anon, authenticated
@@ -42,9 +37,8 @@ create policy "horarios_select_todos" on public.horarios
 
 -- =========================================================
 -- veiculos
--- Todos leem. Só motorista atualiza, e só lat, lng, em_movimento,
--- atualizado_em (qualquer motorista pode atualizar qualquer veículo: a
--- tabela não guarda "de quem" é o carrinho naquele turno).
+-- leitura pública; update restrito a motoristas, só nas colunas de
+-- posição (a tabela não guarda de quem é o veículo naquele turno)
 -- =========================================================
 create policy "veiculos_select_todos" on public.veiculos
   for select to anon, authenticated
@@ -70,9 +64,8 @@ create policy "veiculos_update_motorista" on public.veiculos
 
 -- =========================================================
 -- perfis
--- Cada um lê o próprio. Ninguém altera pela API (o gatilho handle_new_user
--- grava como security definer, contornando o RLS; mudar o papel para
--- motorista é feito à mão no SQL Editor, que roda como o dono do banco).
+-- leitura do próprio perfil; escrita só pelo gatilho (security definer)
+-- ou diretamente no banco
 -- =========================================================
 create policy "perfis_select_proprio" on public.perfis
   for select to authenticated
@@ -80,7 +73,7 @@ create policy "perfis_select_proprio" on public.perfis
 
 -- =========================================================
 -- favoritos
--- Cada um lê, cria e apaga os próprios.
+-- cada um lê, cria e apaga os próprios
 -- =========================================================
 create policy "favoritos_select_proprio" on public.favoritos
   for select to authenticated
@@ -96,20 +89,15 @@ create policy "favoritos_delete_proprio" on public.favoritos
 
 -- =========================================================
 -- corridas
+-- passageiro: lê, cria e cancela as próprias corridas
+-- motorista: lê as aguardando e as que aceitou; aceita uma aguardando e
+-- conclui a que aceitou, nunca a própria corrida como passageiro
+-- update liberado só em status, veiculo_id, motorista_id
 --
--- Passageiro: lê e cria as próprias (sempre aguardando) e só pode mudar
--- para cancelada enquanto ativa.
--- Motorista: lê as ativas e as dele; aceita uma aguardando (motorista_id =
--- auth.uid()) e conclui as que aceitou.
--- Update liberado só em status, veiculo_id, motorista_id.
---
--- Importante: os dois casos de update (passageiro cancela / motorista
--- aceita-ou-conclui) estão numa ÚNICA política, não em duas. O Postgres
--- combina USING e WITH CHECK de várias políticas permissivas com OR de
--- forma independente — ou seja, um passageiro poderia passar no USING do
--- "caso motorista" e no WITH CHECK do "caso passageiro" (ou vice-versa),
--- misturando os dois. Com uma política só, cada ramo (passageiro/motorista)
--- tem seu próprio USING e WITH CHECK pareados, sem essa brecha.
+-- os dois casos de update (passageiro cancela / motorista aceita ou
+-- conclui) ficam numa única política: o Postgres combina USING e WITH
+-- CHECK de políticas diferentes com OR de forma independente, o que
+-- misturaria os dois casos se estivessem separados
 -- =========================================================
 create policy "corridas_select" on public.corridas
   for select to authenticated
@@ -139,15 +127,13 @@ grant update (status, veiculo_id, motorista_id) on public.corridas to authentica
 create policy "corridas_update" on public.corridas
   for update to authenticated
   using (
-    -- passageiro dono, corrida ainda ativa
     (user_id = auth.uid() and status in ('aguardando', 'aceita'))
     or (
-      -- motorista: pode tocar numa aguardando (para aceitar) ou na que ele
-      -- mesmo aceitou (para concluir)
       exists (
         select 1 from public.perfis p
         where p.user_id = auth.uid() and p.papel = 'motorista'
       )
+      and user_id <> auth.uid() -- motorista não atende a própria corrida
       and (
         status = 'aguardando'
         or (status = 'aceita' and motorista_id = auth.uid())
@@ -155,15 +141,13 @@ create policy "corridas_update" on public.corridas
     )
   )
   with check (
-    -- passageiro só pode resultar em cancelada
     (user_id = auth.uid() and status = 'cancelada')
     or (
-      -- motorista só pode resultar em aceita (virando o motorista) ou em
-      -- concluida (permanecendo o mesmo motorista)
       exists (
         select 1 from public.perfis p
         where p.user_id = auth.uid() and p.papel = 'motorista'
       )
+      and user_id <> auth.uid() -- motorista não atende a própria corrida
       and (
         (status = 'aceita' and motorista_id = auth.uid())
         or (status = 'concluida' and motorista_id = auth.uid())
@@ -171,19 +155,10 @@ create policy "corridas_update" on public.corridas
     )
   );
 
--- Observação/limitação conhecida: se uma mesma pessoa tiver papel
--- 'motorista' E for a dona de uma corrida própria (passageiro e motorista
--- ao mesmo tempo), ela consegue aceitar/concluir a própria corrida, porque
--- a política não proíbe motorista_id = user_id nesse caso. O guia não
--- define o que fazer nessa sobreposição; fica para a equipe decidir se
--- isso é possível na prática (times normalmente só com motoristas
--- dedicados) ou se vale travar com "motorista_id <> user_id" no CHECK.
-
 -- =========================================================
 -- avaliacoes
--- anon e authenticated apenas inserem (user_id nulo ou o próprio).
--- Ninguém lê pela API: a equipe lê no painel do Supabase (que usa a role
--- do dono do banco, não sujeita a essas políticas).
+-- apenas insert (anon e authenticated); leitura só pelo painel do
+-- Supabase, fora do RLS
 -- =========================================================
 create policy "avaliacoes_insert" on public.avaliacoes
   for insert to anon, authenticated
