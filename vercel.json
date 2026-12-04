@@ -1,7 +1,10 @@
 {
   "framework": "vite",
-  "installCommand": "cd frontend && npm ci",
-  "buildCommand": "cd frontend && npm run build",
+  "installCommand": "cd frontend && npm ci && cd ../backend && npm ci --omit=dev",
+  "buildCommand": "cd frontend && if [ -n \"$SUPABASE_URL\" ]; then export VITE_API_URL=/api; fi && npm run build",
   "outputDirectory": "frontend/dist",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }
