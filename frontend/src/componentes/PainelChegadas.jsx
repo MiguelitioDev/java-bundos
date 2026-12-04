@@ -7,7 +7,6 @@ import { descricaoChegada, EstadoVeiculo, Previsao } from './EstadoVeiculo'
 import { textos } from '../services/textos'
 import { Carregando, Falha } from './Estados'
 
-/** Quadro ao vivo da primeira tela: cada veículo, para onde vai e em quanto tempo. */
 export function PainelChegadas() {
   const linhas = useCarregar(() => servico.listarLinhas(), 'linhas')
   const { veiculos, erro } = useVeiculos()

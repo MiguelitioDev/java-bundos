@@ -15,15 +15,12 @@ function Enquadrar({ linhas, linhaSelecionada, posicao }) {
   useEffect(() => {
     const pontos = alvo.flatMap((l) => l.trajeto)
     if (pontos.length) mapa.fitBounds(L.latLngBounds(pontos), { padding: [36, 36], maxZoom: 18 })
-    // Só reenquadra quando muda o conjunto de linhas em foco.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chave, mapa])
 
   useEffect(() => {
     if (posicao) mapa.setView(posicao, Math.max(mapa.getZoom(), 16))
   }, [posicao, mapa])
 
-  // Evita que os veículos "deslizem" enquanto o mapa muda de escala.
   useEffect(() => {
     const caixa = mapa.getContainer()
     const parar = () => caixa.classList.add('sem-deslize')
@@ -78,7 +75,6 @@ export default function MapaRede({ linhas, veiculos, linhaSelecionada, posicao, 
     return [...mapa.values()]
   }, [linhas])
 
-  // A linha escolhida é desenhada por último, por cima das outras.
   const ordenadas = [...linhas].sort((a, b) => Number(a.id === linhaSelecionada) - Number(b.id === linhaSelecionada))
 
   return (

@@ -6,7 +6,6 @@ export const mensagensLocalizacao = {
   3: 'A busca demorou demais. Em locais fechados isso acontece; tente de novo.',
 }
 
-/** A posição do passageiro fica só na memória da página: não é gravada nem enviada. */
 export function useLocalizacao() {
   const [posicao, setPosicao] = useState(null)
   const [erro, setErro] = useState(null)

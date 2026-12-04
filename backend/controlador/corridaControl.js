@@ -1,6 +1,3 @@
-// Chamados do carrinho feitos pelo passageiro.
-// Aceitar, concluir e cancelar ficam em PATCH /corridas/:id (motoristaControl).
-
 const CAMPOS = "id, origem_id, destino_id, status, veiculo_id, criada_em";
 
 function formatarChamado(corrida) {
@@ -14,7 +11,6 @@ function formatarChamado(corrida) {
   };
 }
 
-// GET /corridas: chamados do usuário, mais novo primeiro
 async function listarCorridas(req, res) {
   try {
     const { data, error } = await req.supabase
@@ -35,7 +31,6 @@ async function listarCorridas(req, res) {
   }
 }
 
-// POST /corridas: { origemId, destinoId }
 async function criarCorrida(req, res) {
   try {
     const { origemId, destinoId } = req.body ?? {};
@@ -69,7 +64,6 @@ async function criarCorrida(req, res) {
       .single();
 
     if (error) {
-      // índice único: só um chamado ativo por usuário
       if (error.code === "23505") {
         return res.status(409).json({ error: "Você já tem um chamado em andamento" });
       }

@@ -1,6 +1,5 @@
 const supabase = require("../config/database");
 
-// POST /avaliacoes: { nota, comentario }. Login é opcional.
 async function enviarAvaliacao(req, res) {
   try {
     const { nota, comentario } = req.body ?? {};
@@ -15,7 +14,6 @@ async function enviarAvaliacao(req, res) {
       return res.status(400).json({ error: "O comentário pode ter até 500 caracteres" });
     }
 
-    // Com login, grava quem avaliou; sem login, envia anônimo.
     const cliente = req.supabase ?? supabase;
 
     const { error } = await cliente.from("avaliacoes").insert({

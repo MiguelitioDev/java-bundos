@@ -4,7 +4,6 @@ export const nomeEstado = {
   sem_sinal: 'Sem sinal',
 }
 
-/** Estado com forma e texto, para não depender só da cor. */
 export function EstadoVeiculo({ estado }) {
   return (
     <span className="inline-flex items-center gap-1.5">

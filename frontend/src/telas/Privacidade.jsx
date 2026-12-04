@@ -13,7 +13,6 @@ function ApagarDemonstracao() {
         .filter((c) => c.startsWith('unirota.'))
         .forEach((c) => window.localStorage.removeItem(c))
     } catch {
-      // Sem armazenamento não há o que apagar.
     }
     sair()
     setEtapa('feito')

@@ -27,7 +27,6 @@ export function Layout() {
   const primeira = useRef(true)
   const noMapa = pathname === '/mapa'
 
-  // Ao trocar de tela, volta ao topo e leva o foco para o conteúdo.
   useEffect(() => {
     if (primeira.current) {
       primeira.current = false

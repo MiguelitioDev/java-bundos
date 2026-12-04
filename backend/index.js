@@ -18,7 +18,6 @@ const avaliacaoRoutes = require("./rotas/avaliacaoRoutes");
 
 const { autenticar, somenteMotorista } = require("./middleware/authMiddleware");
 
-// Middlewares globais
 app.use(express.json());
 
 app.use(
@@ -28,14 +27,12 @@ app.use(
   }),
 );
 
-// Rota de saúde
 app.get("/health", (req, res) => {
   res.status(200).json({
     status: "ok",
   });
 });
 
-// Teste de conexão com Supabase
 app.get("/health/supabase", async (req, res) => {
   const { data, error } = await supabase.from("linhas").select("id").limit(1);
 
@@ -53,7 +50,6 @@ app.get("/health/supabase", async (req, res) => {
   });
 });
 
-// Rotas da aplicação
 app.use("/auth", authRoutes);
 app.use("/linhas", linhaRoutes);
 app.use("/paradas", paradaRoutes);
@@ -64,7 +60,6 @@ app.use("/corridas", corridaRoutes);
 app.use("/favoritos", favoritoRoutes);
 app.use("/avaliacoes", avaliacaoRoutes);
 
-// Inicialização do servidor (na Vercel quem inicia é a própria plataforma)
 const PORT = process.env.PORT || process.env.PORTA || 3000;
 
 if (!process.env.VERCEL) {

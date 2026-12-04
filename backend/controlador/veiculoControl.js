@@ -137,7 +137,6 @@ async function listarVeiculos(req, res) {
       tipo: veiculo.tipo,
       lat: veiculo.lat,
       lng: veiculo.lng,
-      // sem posição nova há mais de 30 s, aparece como sem sinal
       estado:
         Date.now() - new Date(veiculo.atualizado_em).getTime() > 30000
           ? "sem_sinal"

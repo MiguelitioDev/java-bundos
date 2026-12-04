@@ -77,7 +77,6 @@ async function somenteMotorista(req, res, next) {
   }
 }
 
-// Usa o login se o token vier; sem token, segue como visitante.
 function autenticarOpcional(req, res, next) {
   if (!req.headers.authorization) return next();
   return autenticar(req, res, next);

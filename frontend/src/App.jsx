@@ -15,7 +15,6 @@ import NaoEncontrada from './telas/NaoEncontrada'
 import Privacidade from './telas/Privacidade'
 import Sobre from './telas/Sobre'
 
-// A biblioteca de mapa só é baixada por quem abre o mapa.
 const Mapa = lazy(() => import('./telas/Mapa'))
 
 export default function App() {

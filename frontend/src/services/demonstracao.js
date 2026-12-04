@@ -1,4 +1,3 @@
-// Implementação local do contrato, usada enquanto a API não está publicada.
 import rede from "../dados/rede.json";
 
 import { distanciaMetros, paradaMaisProxima } from "./geo";
@@ -30,7 +29,6 @@ const resumo = ({ id, modulo, codigo, nome, sentido, cor }) => ({
   cor,
 });
 
-/** Horários previstos fictícios: saída da primeira parada mais o tempo de percurso. */
 function horariosDe(linha) {
   const rota = rotaDe(linha);
   let segundos = 0;
@@ -47,7 +45,6 @@ function horariosDe(linha) {
     }
     return { paradaId: parada.id, minutos: Math.round(segundos / 60) };
   });
-  // Na linha circular, o fim da volta não conta como outro horário da primeira parada.
   const publicados = rota.circular ? atrasos.slice(0, -1) : atrasos;
   return linha.partidas.flatMap((faixa) => {
     const horarios = [];
@@ -72,11 +69,9 @@ const chaveFavoritos = (token) => `unirota.demo.favoritos.${token}`;
 const CHAVE_CORRIDAS = "unirota.demo.corridas";
 const CHAVE_POSICOES = "unirota.demo.posicoes";
 const CHAVE_AVALIACOES = "unirota.demo.avaliacoes";
-/** Sem posição nova por este tempo, o veículo aparece sem sinal. */
 export const SEM_SINAL_APOS_MS = 30_000;
 const ESQUECER_APOS_MS = 600_000;
 
-/** Veículo com motorista: vale a posição enviada pelo aparelho, e não a simulada. */
 function veiculoComMotorista(linha, p, agora) {
   const daLinha = linha.paradas.map((x) => paradaPorId.get(x.id));
   const perto = paradaMaisProxima([p.lat, p.lng], daLinha);
@@ -119,7 +114,6 @@ export function criarServicoDemonstracao(armazenamento, relogio = Date.now) {
   };
   const filtrar = (itens, modulo) =>
     modulo ? itens.filter((i) => i.modulo === modulo) : itens;
-  // Na demonstração, e-mails que começam com "motorista" abrem o painel do motorista.
   const sessaoDe = (email) => ({
     token: `demo:${email}`,
     user: {
@@ -150,7 +144,6 @@ export function criarServicoDemonstracao(armazenamento, relogio = Date.now) {
         ...resumo(linha),
         trajeto: linha.trajeto,
         paradas: linha.paradas
-          // A parada que fecha a volta de uma linha circular não aparece duas vezes.
           .filter((p, i) => linha.paradas.findIndex((q) => q.id === p.id) === i)
           .map((p, i) => {
             const { nome, lat, lng } = paradaPorId.get(p.id);
@@ -193,7 +186,6 @@ export function criarServicoDemonstracao(armazenamento, relogio = Date.now) {
         };
       });
     },
-    // Na demonstração nenhuma senha é guardada nem conferida: a conta é só o e-mail.
     async cadastrar(email) {
       const conta = normalizar(email);
       const contas = ler(CHAVE_CONTAS, []);

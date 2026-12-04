@@ -1,6 +1,3 @@
-// Controlador do motorista: veículos que ele pode dirigir e chamados do carrinho.
-// Usa req.supabase (cliente com o token do usuário) para as regras de RLS valerem.
-
 function formatarChamado(corrida) {
   return {
     id: corrida.id,
@@ -14,7 +11,6 @@ function formatarChamado(corrida) {
 
 const CAMPOS_CHAMADO = "id, origem_id, destino_id, status, veiculo_id, criada_em";
 
-// GET /motorista/veiculos
 async function listarVeiculos(req, res) {
   try {
     const { data, error } = await req.supabase
@@ -42,7 +38,6 @@ async function listarVeiculos(req, res) {
   }
 }
 
-// GET /motorista/corridas: chamados aguardando e os aceitos por este motorista
 async function listarChamados(req, res) {
   try {
     const { data, error } = await req.supabase
@@ -64,9 +59,6 @@ async function listarChamados(req, res) {
   }
 }
 
-// PATCH /corridas/:id
-// Passageiro: cancela o próprio chamado (aguardando ou aceito).
-// Motorista: aceita um chamado aguardando ou conclui o que ele aceitou.
 async function atualizarChamado(req, res) {
   try {
     const { id } = req.params;
@@ -133,7 +125,7 @@ async function atualizarChamado(req, res) {
       .from("corridas")
       .update(mudancas)
       .eq("id", id)
-      .eq("status", corrida.status) // evita dois motoristas aceitarem ao mesmo tempo
+      .eq("status", corrida.status)
       .select(CAMPOS_CHAMADO)
       .maybeSingle();
 

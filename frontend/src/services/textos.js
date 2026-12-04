@@ -2,7 +2,6 @@ import { servico } from '.'
 
 const demo = servico.modoDemonstracao
 
-/** Frases que mudam quando o site passa a usar a API de verdade. */
 export const textos = {
   avisoInicio: demo
     ? 'Projeto acadêmico. Linhas, paradas e horários são exemplos para a apresentação.'

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-/** Busca de novo a cada `intervaloMs` enquanto a aba está visível. `atualizar` busca na hora. */
 export function useRepetir(buscar, intervaloMs, chave) {
   const [estado, setEstado] = useState({ chave })
   const [versao, setVersao] = useState(0)

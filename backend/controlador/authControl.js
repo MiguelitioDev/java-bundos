@@ -16,7 +16,6 @@ async function login(req, res) {
       },
     });
 
-    // Autenticação
     const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password,
@@ -33,7 +32,6 @@ async function login(req, res) {
       return res.status(401).json({ error: mensagem });
     }
 
-    // Consulta do perfil usando o mesmo cliente e o token recebido
     const { data: perfil, error: erroPerfil } = await supabase
       .from("perfis")
       .select("papel")

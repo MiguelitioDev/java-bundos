@@ -1,8 +1,5 @@
-// Favoritos do usuário: uma linha ou uma parada.
-
 const formatar = (f) => ({ id: f.id, linhaId: f.linha_id, paradaId: f.parada_id });
 
-// GET /favoritos
 async function listarFavoritos(req, res) {
   try {
     const { data, error } = await req.supabase
@@ -23,7 +20,6 @@ async function listarFavoritos(req, res) {
   }
 }
 
-// POST /favoritos: { linhaId } ou { paradaId }
 async function adicionarFavorito(req, res) {
   try {
     const { linhaId, paradaId } = req.body ?? {};
@@ -56,7 +52,6 @@ async function adicionarFavorito(req, res) {
   }
 }
 
-// DELETE /favoritos/:id
 async function removerFavorito(req, res) {
   try {
     const { data, error } = await req.supabase

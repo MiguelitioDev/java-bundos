@@ -2,7 +2,6 @@ const supabase = require("../config/database");
 
 const MODULOS = ["externo", "interno"];
 
-// ?modulo=externo ou ?modulo=interno filtra a lista
 function aplicarModulo(consulta, req, coluna = "modulo") {
   const { modulo } = req.query;
   return MODULOS.includes(modulo) ? consulta.eq(coluna, modulo) : consulta;

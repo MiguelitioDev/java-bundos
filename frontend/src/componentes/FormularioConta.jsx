@@ -13,7 +13,6 @@ export function FormularioConta({ modo }) {
   const { entrar, cadastrar, sessao } = useConta()
   const navegar = useNavigate()
   const estado = useLocation().state
-  // Só aceita voltar para um caminho do próprio site.
   const destino = estado?.de && /^\/(?!\/)/.test(estado.de) && !/^\/(entrar|cadastro)/.test(estado.de) ? estado.de : '/mapa'
 
   const [campos, setCampos] = useState({ email: '', senha: '', confirmacao: '' })

@@ -4,7 +4,6 @@ import { mensagensLocalizacao } from './useLocalizacao'
 
 const INTERVALO_MS = 5000
 
-/** Envia a posição do aparelho do motorista enquanto o painel estiver aberto. */
 export function useCompartilharPosicao(token) {
   const [veiculoId, setVeiculoId] = useState(null)
   const [enviadaEm, setEnviadaEm] = useState(null)
@@ -33,7 +32,6 @@ export function useCompartilharPosicao(token) {
     )
     const relogio = window.setInterval(enviar, INTERVALO_MS)
 
-    // Tela apagada interrompe o envio: pede para o aparelho mantê-la ligada.
     let trava
     const travar = () => {
       if (document.hidden) return
@@ -55,7 +53,6 @@ export function useCompartilharPosicao(token) {
       document.removeEventListener('visibilitychange', travar)
       trava?.release()
       ultima.current = null
-      // Ao parar ou sair, o veículo some do mapa em vez de ficar congelado.
       servico.pararPosicao(token, veiculoId).catch(() => {})
     }
   }, [veiculoId, token])

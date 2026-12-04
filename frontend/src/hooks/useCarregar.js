@@ -14,8 +14,6 @@ export function useCarregar(carregar, chave) {
     return () => {
       ativo = false
     }
-    // A função é recriada a cada desenho; quem decide recarregar é a chave.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chave, tentativa])
 
   const recarregar = useCallback(() => setTentativa((n) => n + 1), [])

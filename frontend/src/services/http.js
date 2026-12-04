@@ -1,6 +1,5 @@
 import { ErroApi } from './servico'
 
-// Hospedagens gratuitas podem levar quase um minuto para acordar.
 const TEMPO_LIMITE_MS = 60_000
 
 export function criarServicoHttp(base) {
@@ -24,7 +23,6 @@ export function criarServicoHttp(base) {
     if (resposta.status === 204) return undefined
     const dados = await resposta.json().catch(() => null)
     if (!resposta.ok) {
-      // Rota que a API ainda não tem: o Express responde 404 em HTML, sem { error }.
       const padrao =
         resposta.status === 404 && !dados
           ? 'Esta função ainda não está disponível no servidor.'
@@ -38,10 +36,8 @@ export function criarServicoHttp(base) {
 
   const filtro = (modulo) => (modulo ? `?modulo=${modulo}` : '')
 
-  // Se a API ignorar ?modulo=, o filtro também é feito aqui.
   const doModulo = (lista, modulo) => (modulo ? lista.filter((item) => !item.modulo || item.modulo === modulo) : lista)
 
-  // Aceita campos em snake_case e preenche o que a API ainda não envia, para as telas não quebrarem.
   const normalizarLinha = (linha) => ({
     ...linha,
     paradas: (linha.paradas ?? []).map((p, i) => ({ ...p, ordem: p.ordem ?? i + 1 })),

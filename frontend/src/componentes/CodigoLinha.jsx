@@ -1,4 +1,3 @@
-/** Letreiro da linha, como o destino na frente do ônibus. */
 export function CodigoLinha({ linha, grande = false }) {
   return (
     <span

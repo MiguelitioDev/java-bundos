@@ -15,5 +15,4 @@ export function paradaMaisProxima(posicao, paradas) {
   return melhor
 }
 
-/** Caminhada a cerca de 4,8 km/h. */
 export const minutosAPe = (metros) => Math.max(1, Math.round(metros / 80))

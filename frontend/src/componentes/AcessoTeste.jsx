@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router'
 import { useConta } from '../contextos/Conta'
 import { servico } from '../services'
 
-/** Botões para entrar como aluno ou motorista sem digitar nada (só na versão de apresentação). */
 export function AcessoTeste({ className = '' }) {
   const { entrarComoTeste } = useConta()
   const navegar = useNavigate()

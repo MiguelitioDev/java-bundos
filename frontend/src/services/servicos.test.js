@@ -6,7 +6,6 @@ import { horariosDoDia, proximosHorarios } from './horarios'
 import { simularPosicao } from './simulacao'
 import { erroConfirmacao, erroEmail, erroSenha } from './validacao'
 
-// Duas paradas separadas por cerca de 111 m; a 11,1 m/s o trecho dura 10 s.
 const rota = {
   trajeto: [
     [0, 0],
