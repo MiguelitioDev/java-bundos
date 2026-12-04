@@ -55,6 +55,13 @@ app.use("/linhas", linhaRoutes);
 app.use("/paradas", paradaRoutes);
 app.use("/veiculos", veiculoRoutes);
 
+app.get(
+  "/motorista/veiculos",
+  autenticar,
+  somenteMotorista,
+  require("./controlador/veiculoControl").listarVeiculosMotorista,
+);
+
 // Rota temporária de teste do motorista
 app.get("/motorista/teste", autenticar, somenteMotorista, (req, res) => {
   res.status(200).json({
