@@ -1,4 +1,4 @@
-const { createClient } = require("@supabase/supabase-js");
+const { criarCliente } = require("../config/database");
 
 async function autenticar(req, res, next) {
   try {
@@ -12,16 +12,7 @@ async function autenticar(req, res, next) {
 
     const token = authHeader.split(" ")[1];
 
-    const supabase = createClient(process.env.URL, process.env.API, {
-      global: {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      },
-      auth: {
-        persistSession: false,
-      },
-    });
+    const supabase = criarCliente(token);
 
     const { data, error } = await supabase.auth.getUser(token);
 

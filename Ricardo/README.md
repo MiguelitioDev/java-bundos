@@ -71,3 +71,29 @@ Todas as rotas do contrato respondem na URL pública usando o banco do Supabase.
 ## Prompt para usar com IA
 
 > Estou fazendo a API do projeto UniRota. Leia `Ricardo/README.md`, `docs/contrato-api.md`, os scripts em `database/` e os serviços em `frontend/src/services/`. Crie em `backend/` uma API Express em CommonJS no padrão config/controlador/rotas/middleware, seguindo o contrato exatamente, com Supabase usando a chave anon e um cliente por requisição com o token. Faça uma rota por vez, explique e me diga como testar cada uma.
+
+## Atualizar sua cópia sem perder nada
+
+A `main` já tem todas as rotas do contrato. Para trazer isso para o seu computador sem apagar o que você tem:
+
+```bash
+git add -A
+git commit -m "Minhas alterações"
+git checkout back/backend-mvp
+git pull origin back/backend-mvp
+git merge main
+```
+
+Se o Git avisar de conflito, abra os arquivos marcados, mantenha as duas versões que fizerem sentido, salve e rode `git add -A` e `git commit`. Depois envie com `git push origin back/backend-mvp` e abra um Pull Request para a `main`.
+
+## Dados do Supabase
+
+Crie `backend/.env` a partir de `backend/.env.example`:
+
+```
+SUPABASE_URL=https://seu-projeto.supabase.co
+SUPABASE_ANON_KEY=sua-chave-anon
+FRONT_URL=https://java-bundos.vercel.app
+```
+
+Os nomes antigos `URL` e `API` continuam funcionando. Na Vercel, as mesmas variáveis vão no projeto `backend` (pasta raiz `backend`). Nunca envie o `.env` para o GitHub.

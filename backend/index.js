@@ -22,7 +22,11 @@ app.use(express.json());
 
 app.use(
   cors({
-    origin: [process.env.FRONT_URL, "http://localhost:5173"],
+    origin: [
+      ...(process.env.FRONT_URL ?? "").split(",").map((u) => u.trim()).filter(Boolean),
+      "https://java-bundos.vercel.app",
+      "http://localhost:5173",
+    ],
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
   }),
 );

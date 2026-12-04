@@ -1,4 +1,4 @@
-const { createClient } = require("@supabase/supabase-js");
+const { criarCliente } = require("../config/database");
 
 async function login(req, res) {
   try {
@@ -10,11 +10,7 @@ async function login(req, res) {
       });
     }
 
-    const supabase = createClient(process.env.URL, process.env.API, {
-      auth: {
-        persistSession: false,
-      },
-    });
+    const supabase = criarCliente();
 
     const { data, error } = await supabase.auth.signInWithPassword({
       email,
@@ -92,11 +88,7 @@ async function cadastro(req, res) {
       });
     }
 
-    const supabase = createClient(process.env.URL, process.env.API, {
-      auth: {
-        persistSession: false,
-      },
-    });
+    const supabase = criarCliente();
 
     const { data, error } = await supabase.auth.signUp({
       email: email.trim(),
