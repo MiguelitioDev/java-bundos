@@ -23,9 +23,14 @@ async function login(req, res) {
     });
 
     if (error) {
-      return res.status(401).json({
-        error: "Falha na autenticação",
-      });
+      console.error("Erro no login Supabase:", error.code, error.message);
+
+      const mensagem =
+        error.code === "email_not_confirmed"
+          ? "Confirme seu e-mail antes de entrar. Veja a caixa de entrada."
+          : "E-mail ou senha incorretos";
+
+      return res.status(401).json({ error: mensagem });
     }
 
     // Consulta do perfil usando o mesmo cliente e o token recebido
@@ -50,6 +55,7 @@ async function login(req, res) {
     }
 
     return res.status(200).json({
+      message: "Login realizado com sucesso",
       token: data.session.access_token,
       user: {
         id: data.user.id,
@@ -102,12 +108,12 @@ async function cadastro(req, res) {
     if (error) {
       console.error("Erro no cadastro Supabase:", error);
 
-      return res.status(400).json({
-        error: error.message,
-        code: error.code,
-        details: error.details,
-        hint: error.hint,
-      });
+      const mensagem =
+        error.code === "user_already_exists"
+          ? "Já existe uma conta com este e-mail"
+          : "Não foi possível criar a conta. Confira o e-mail e a senha.";
+
+      return res.status(400).json({ error: mensagem });
     }
 
     return res.status(201).json({

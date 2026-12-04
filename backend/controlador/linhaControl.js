@@ -1,10 +1,19 @@
 const supabase = require("../config/database");
 
+const MODULOS = ["externo", "interno"];
+
+// ?modulo=externo ou ?modulo=interno filtra a lista
+function aplicarModulo(consulta, req, coluna = "modulo") {
+  const { modulo } = req.query;
+  return MODULOS.includes(modulo) ? consulta.eq(coluna, modulo) : consulta;
+}
+
 async function listarLinhas(req, res) {
   try {
-    const { data, error } = await supabase
-      .from("linhas")
-      .select("id, modulo, codigo, nome, sentido, cor, trajeto");
+    const { data, error } = await aplicarModulo(
+      supabase.from("linhas").select("id, modulo, codigo, nome, sentido, cor"),
+      req,
+    ).order("codigo");
 
     if (error) {
       console.error(error);
@@ -69,8 +78,22 @@ async function buscarLinhaPorId(req, res) {
 
     const paradas = (data.linha_paradas ?? [])
       .sort((a, b) => a.ordem - b.ordem)
-      .map((item) => item.paradas)
-      .filter(Boolean);
+      .filter((item) => item.paradas)
+      .map((item) => ({ ...item.paradas, ordem: item.ordem }));
+
+    const { data: horarios, error: erroHorarios } = await supabase
+      .from("horarios")
+      .select("parada_id, hora, dias")
+      .eq("linha_id", id)
+      .order("hora");
+
+    if (erroHorarios) {
+      console.error(erroHorarios);
+
+      return res.status(500).json({
+        error: "Erro ao buscar horários",
+      });
+    }
 
     const linha = {
       id: data.id,
@@ -79,8 +102,13 @@ async function buscarLinhaPorId(req, res) {
       nome: data.nome,
       sentido: data.sentido,
       cor: data.cor,
-      trajeto: data.trajeto,
+      trajeto: data.trajeto ?? [],
       paradas,
+      horarios: horarios.map((h) => ({
+        paradaId: h.parada_id,
+        hora: h.hora.slice(0, 5),
+        dias: h.dias,
+      })),
     };
 
     return res.status(200).json(linha);
@@ -95,9 +123,10 @@ async function buscarLinhaPorId(req, res) {
 
 async function listarParadas(req, res) {
   try {
-    const { data, error } = await supabase
-      .from("paradas")
-      .select("id, modulo, nome, lat, lng");
+    const { data, error } = await aplicarModulo(
+      supabase.from("paradas").select("id, modulo, nome, lat, lng"),
+      req,
+    );
 
     if (error) {
       console.error(error);

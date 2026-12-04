@@ -97,7 +97,7 @@ async function encerrarCompartilhamento(req, res) {
 
 async function listarVeiculos(req, res) {
   try {
-    const { data, error } = await supabase
+    let consulta = supabase
       .from("veiculos")
       .select(
         `
@@ -108,12 +108,19 @@ async function listarVeiculos(req, res) {
         lat,
         lng,
         em_movimento,
-        atualizado_em
+        atualizado_em,
+        linhas!inner ( modulo )
       `,
       )
       .eq("em_movimento", true)
       .not("lat", "is", null)
       .not("lng", "is", null);
+
+    if (["externo", "interno"].includes(req.query.modulo)) {
+      consulta = consulta.eq("linhas.modulo", req.query.modulo);
+    }
+
+    const { data, error } = await consulta;
 
     if (error) {
       console.error(error);
@@ -130,7 +137,11 @@ async function listarVeiculos(req, res) {
       tipo: veiculo.tipo,
       lat: veiculo.lat,
       lng: veiculo.lng,
-      estado: "em_movimento",
+      // sem posição nova há mais de 30 s, aparece como sem sinal
+      estado:
+        Date.now() - new Date(veiculo.atualizado_em).getTime() > 30000
+          ? "sem_sinal"
+          : "em_movimento",
       proximaParada: null,
       etaMin: null,
       atualizadoEm: veiculo.atualizado_em,

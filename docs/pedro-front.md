@@ -20,12 +20,6 @@ Pasta: `frontend/`. Branches: `front/...`. Dados: [contrato da API](contrato-api
 - [ ] Hospedar (sugestão: Vercel, com a pasta raiz `frontend`) e enviar a URL ao Ricardo para o CORS
 - [ ] Ligar à API publicada e testar o fluxo completo
 
-## Testado contra a API atual (back/backend-mvp)
+## Integração com a API
 
-Com um servidor que imita as respostas do back de hoje, mapa, linhas, detalhe da linha, login e painel do motorista funcionam. Ainda falta no back (Ricardo), e o front mostra "Esta função ainda não está disponível no servidor":
-
-- `GET/POST/DELETE /favoritos`
-- `GET/POST /corridas`, `PATCH /corridas/:id` e `GET /motorista/corridas`
-- `POST /avaliacoes`
-- `horarios` em `GET /linhas/:id` (sem eles o quadro de horários fica vazio)
-- `proximaParada` e `etaMin` em `GET /veiculos` (hoje vêm sempre `null`)
+Todas as rotas do [contrato](contrato-api.md) já existem no back: favoritos, chamados do carrinho, painel do motorista, avaliações e horários das linhas. Falta testar o fluxo completo com o Supabase do projeto e a API publicada.

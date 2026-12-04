@@ -12,7 +12,9 @@ const linhaRoutes = require("./rotas/linhaRoutes");
 const paradaRoutes = require("./rotas/paradaRoutes");
 const veiculoRoutes = require("./rotas/veiculoRoutes");
 const motoristaRoutes = require("./rotas/motoristaRoutes");
-const motoristaControl = require("./controlador/motoristaControl");
+const corridaRoutes = require("./rotas/corridaRoutes");
+const favoritoRoutes = require("./rotas/favoritoRoutes");
+const avaliacaoRoutes = require("./rotas/avaliacaoRoutes");
 
 const { autenticar, somenteMotorista } = require("./middleware/authMiddleware");
 
@@ -58,9 +60,9 @@ app.use("/paradas", paradaRoutes);
 app.use("/veiculos", veiculoRoutes);
 
 app.use("/motorista", motoristaRoutes);
-
-// Passageiro cancela; motorista aceita ou conclui (regras no controlador)
-app.patch("/corridas/:id", autenticar, motoristaControl.atualizarChamado);
+app.use("/corridas", corridaRoutes);
+app.use("/favoritos", favoritoRoutes);
+app.use("/avaliacoes", avaliacaoRoutes);
 
 // Inicialização do servidor
 const PORT = process.env.PORT || process.env.PORTA || 3000;
