@@ -4,6 +4,7 @@ import { useConta } from '../contextos/Conta'
 import { useTitulo } from '../hooks/useTitulo'
 import { servico } from '../services'
 import { erroConfirmacao, erroEmail, erroSenha, SENHA_MINIMA } from '../services/validacao'
+import { AcessoTeste } from './AcessoTeste'
 import { CampoTexto } from './CampoTexto'
 
 export function FormularioConta({ modo }) {
@@ -68,6 +69,7 @@ export function FormularioConta({ modo }) {
             Versão de apresentação: use um e-mail e uma senha de teste.
           </p>
         )}
+        <AcessoTeste className="mt-6 max-w-md" />
       </div>
 
       {confirmar ? (

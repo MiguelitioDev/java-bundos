@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { Carregando, Falha, Vazio } from '../componentes/Estados'
 import { useConta } from '../contextos/Conta'
+import { AcessoTeste } from '../componentes/AcessoTeste'
 
 import { useCarregar } from '../hooks/useCarregar'
 import { useCompartilharPosicao } from '../hooks/useCompartilharPosicao'
@@ -145,7 +146,7 @@ export default function Motorista() {
           <Vazio titulo="Esta área é só para motoristas.">
             <p>
               {servico.modoDemonstracao
-                ? 'Para testar, crie uma conta com um e-mail que comece com "motorista".'
+                ? 'Para testar, use o botão "Entrar como motorista" logo abaixo.'
                 : 'A equipe do projeto libera o acesso para cada motorista participante.'}
             </p>
             <Link to="/cadastro" state={{ de: '/motorista' }} className="botao botao-principal">
@@ -156,6 +157,7 @@ export default function Motorista() {
             </Link>
           </Vazio>
         )}
+        {sessao?.user.papel !== 'motorista' && <AcessoTeste className="mt-6 max-w-xl" />}
       </div>
     </div>
   )

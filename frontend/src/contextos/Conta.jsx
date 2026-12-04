@@ -4,11 +4,15 @@ import { ErroApi, servico } from '../services'
 
 const CHAVE = servico.modoDemonstracao ? 'unirota.demo.sessao' : 'unirota.sessao'
 
+// Na demonstração a sessão fica por aba (sessionStorage): dá para ser aluno numa janela
+// e motorista em outra no mesmo navegador. Chamados e posições continuam compartilhados.
+const armazenamento = () => (servico.modoDemonstracao ? window.sessionStorage : window.localStorage)
+
 const Contexto = createContext(null)
 
 function sessaoSalva() {
   try {
-    const texto = window.localStorage.getItem(CHAVE)
+    const texto = armazenamento().getItem(CHAVE)
     return texto ? JSON.parse(texto) : null
   } catch {
     return null
@@ -17,8 +21,8 @@ function sessaoSalva() {
 
 function salvar(sessao) {
   try {
-    if (sessao) window.localStorage.setItem(CHAVE, JSON.stringify(sessao))
-    else window.localStorage.removeItem(CHAVE)
+    if (sessao) armazenamento().setItem(CHAVE, JSON.stringify(sessao))
+    else armazenamento().removeItem(CHAVE)
   } catch {
     // Sem armazenamento, a sessão vale só até fechar a página.
   }
@@ -77,6 +81,18 @@ export function ProvedorConta({ children }) {
           guardar(nova)
         }
         return nova !== null
+      },
+      // Contas prontas da versão de apresentação: entra direto, sem digitar nada.
+      async entrarComoTeste(papel) {
+        const email = papel === 'motorista' ? 'motorista@unirota.teste' : 'aluno@unirota.teste'
+        let nova
+        try {
+          nova = await servico.entrar(email, 'teste123')
+        } catch {
+          nova = await servico.cadastrar(email, 'teste123')
+        }
+        setErro(null)
+        guardar(nova)
       },
       sair() {
         setErro(null)
