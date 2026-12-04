@@ -65,7 +65,7 @@ export function FormularioConta({ modo }) {
         <p className="mt-4 max-w-md text-lg">{estado?.motivo ?? 'Com a conta você chama o carrinho e guarda suas linhas favoritas.'}</p>
         {servico.modoDemonstracao && (
           <p className="mt-6 max-w-md rounded-lg bg-alerta-fundo p-4 text-alerta">
-            Modo demonstração: a conta fica só neste navegador e a senha não é guardada nem conferida. Não use uma senha real.
+            Versão de apresentação: use um e-mail e uma senha de teste.
           </p>
         )}
       </div>

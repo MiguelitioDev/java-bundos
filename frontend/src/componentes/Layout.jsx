@@ -14,7 +14,7 @@ const destinos = [
 export function Marca() {
   return (
     <Link to="/" className="flex items-center gap-2.5 text-xl font-extrabold tracking-tight" aria-label="UniRota, página inicial">
-      <img src="/favicon.svg" alt="" width="32" height="32" />
+      <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width="32" height="32" />
       UniRota
     </Link>
   )
