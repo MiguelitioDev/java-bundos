@@ -11,6 +11,8 @@ const authRoutes = require("./rotas/authRoutes");
 const linhaRoutes = require("./rotas/linhaRoutes");
 const paradaRoutes = require("./rotas/paradaRoutes");
 const veiculoRoutes = require("./rotas/veiculoRoutes");
+const motoristaRoutes = require("./rotas/motoristaRoutes");
+const motoristaControl = require("./controlador/motoristaControl");
 
 const { autenticar, somenteMotorista } = require("./middleware/authMiddleware");
 
@@ -55,21 +57,10 @@ app.use("/linhas", linhaRoutes);
 app.use("/paradas", paradaRoutes);
 app.use("/veiculos", veiculoRoutes);
 
-app.get(
-  "/motorista/veiculos",
-  autenticar,
-  somenteMotorista,
-  require("./controlador/veiculoControl").listarVeiculosMotorista,
-);
+app.use("/motorista", motoristaRoutes);
 
-// Rota temporária de teste do motorista
-app.get("/motorista/teste", autenticar, somenteMotorista, (req, res) => {
-  res.status(200).json({
-    mensagem: "Acesso autorizado",
-    usuario: req.user.id,
-    papel: "motorista",
-  });
-});
+// Passageiro cancela; motorista aceita ou conclui (regras no controlador)
+app.patch("/corridas/:id", autenticar, motoristaControl.atualizarChamado);
 
 // Inicialização do servidor
 const PORT = process.env.PORT || process.env.PORTA || 3000;
