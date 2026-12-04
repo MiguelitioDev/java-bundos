@@ -36,9 +36,6 @@ export default function Avaliar() {
       <div>
         <h1 className="titulo-pagina">Como foi usar o UniRota?</h1>
         <p className="mt-4 max-w-md text-lg">Sua resposta entra no relatório do teste e ajuda a decidir o que mudar.</p>
-        {servico.modoDemonstracao && (
-          <p className="mt-6 max-w-md rounded-lg bg-alerta-fundo p-4 text-alerta">Modo demonstração: a resposta fica só neste navegador.</p>
-        )}
       </div>
       {estado === 'enviado' ? (
         <div role="status" className="surgir self-start rounded-2xl bg-tinta p-6 text-white">

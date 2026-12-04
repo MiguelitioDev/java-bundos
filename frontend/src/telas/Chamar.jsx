@@ -218,9 +218,6 @@ export default function Chamar() {
     <div className="margem py-10 lg:py-16">
       <h1 className="titulo-pagina">Chamar o carrinho</h1>
       <p className="mt-3 max-w-xl text-lg">Peça o carrinho de uma parada do campus até outra.</p>
-      {servico.modoDemonstracao && (
-        <p className="mt-4 max-w-xl rounded-lg bg-alerta-fundo p-4 text-alerta">Modo demonstração: nenhum carrinho de verdade é chamado.</p>
-      )}
       <div className="mt-8">
         {sessao ? (
           <Painel key={sessao.token} sessao={sessao} />
