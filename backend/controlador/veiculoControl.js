@@ -27,7 +27,6 @@ async function atualizarPosicao(req, res) {
         atualizado_em: new Date().toISOString(),
       })
       .eq("id", id)
-      .eq("motorista_id", req.user.id)
       .select("id")
       .maybeSingle();
 
@@ -40,7 +39,7 @@ async function atualizarPosicao(req, res) {
 
     if (!data) {
       return res.status(404).json({
-        error: "Veículo não encontrado ou não pertence a este motorista",
+        error: "Veículo não encontrado",
       });
     }
 
@@ -69,7 +68,6 @@ async function encerrarCompartilhamento(req, res) {
         atualizado_em: new Date().toISOString(),
       })
       .eq("id", id)
-      .eq("motorista_id", req.user.id)
       .select("id")
       .maybeSingle();
 
@@ -82,7 +80,7 @@ async function encerrarCompartilhamento(req, res) {
 
     if (!data) {
       return res.status(404).json({
-        error: "Veículo não encontrado ou não pertence a este motorista",
+        error: "Veículo não encontrado",
       });
     }
 
@@ -148,45 +146,8 @@ async function listarVeiculos(req, res) {
   }
 }
 
-async function listarVeiculosMotorista(req, res) {
-  try {
-    const { data, error } = await req.supabase
-      .from("veiculos")
-      .select(
-        `
-        id,
-        linha_id,
-        nome,
-        tipo,
-        lat,
-        lng,
-        em_movimento,
-        atualizado_em
-      `,
-      )
-      .eq("motorista_id", req.user.id);
-
-    if (error) {
-      console.error(error);
-
-      return res.status(500).json({
-        error: "Erro ao buscar veículos do motorista",
-      });
-    }
-
-    return res.status(200).json(data);
-  } catch (error) {
-    console.error(error);
-
-    return res.status(500).json({
-      error: "Erro interno ao buscar veículos do motorista",
-    });
-  }
-}
-
 module.exports = {
   listarVeiculos,
-  listarVeiculosMotorista,
   atualizarPosicao,
   encerrarCompartilhamento,
 };
