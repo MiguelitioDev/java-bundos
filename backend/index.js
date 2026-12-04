@@ -64,9 +64,13 @@ app.use("/corridas", corridaRoutes);
 app.use("/favoritos", favoritoRoutes);
 app.use("/avaliacoes", avaliacaoRoutes);
 
-// Inicialização do servidor
+// Inicialização do servidor (na Vercel quem inicia é a própria plataforma)
 const PORT = process.env.PORT || process.env.PORTA || 3000;
 
-app.listen(PORT, () => {
-  console.log(`Servidor rodando na porta ${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Servidor rodando na porta ${PORT}`);
+  });
+}
+
+module.exports = app;
