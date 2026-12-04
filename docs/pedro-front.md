@@ -17,7 +17,7 @@ Pasta: `frontend/`. Branches: `front/...`. Dados: [contrato da API](contrato-api
 
 ## Falta
 
-- [ ] Hospedar (sugestão: Vercel, com a pasta raiz `frontend`) e enviar a URL ao Ricardo para o CORS
+- [x] Hospedado na Vercel: https://java-bundos.vercel.app (enviar ao Ricardo para o `FRONT_URL` do CORS)
 - [ ] Ligar à API publicada e testar o fluxo completo
 
 ## Integração com a API

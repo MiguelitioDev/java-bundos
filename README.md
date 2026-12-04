@@ -4,15 +4,17 @@ Mobilidade universitária em tempo real. *"Saiba onde está. Chegue no horário.
 
 Aplicação **web** que mostra no mapa o transporte externo (ônibus) e o interno (carrinho entre blocos), com horários, favoritos, **chamada do carrinho**, painel do motorista e avaliação. A arquitetura segue o `todo-back` da disciplina (Node, Express e Supabase).
 
+**Site no ar: [java-bundos.vercel.app](https://java-bundos.vercel.app)**
+
 > Projeto estudantil, sem vínculo oficial com a Unifor. Os dados atuais são fictícios.
 
 ## Comece aqui
 
 | Pessoa | Área | Leia | Código vai em | Situação |
 |---|---|---|---|---|
-| **Rafaele** | Banco de dados | [Rafaele/README.md](Rafaele/README.md) | [`database/`](database/) | A fazer |
-| **Ricardo** | Back-end (API) | [Ricardo/README.md](Ricardo/README.md) | [`backend/`](backend/) | A fazer |
-| **Pedro** | Front-end (web) | [docs/pedro-front.md](docs/pedro-front.md) | [`frontend/`](frontend/) | Implementado, falta revisar e integrar |
+| **Rafaele** | Banco de dados | [Rafaele/README.md](Rafaele/README.md) | [`database/`](database/) | Feito |
+| **Ricardo** | Back-end (API) | [Ricardo/README.md](Ricardo/README.md) | [`backend/`](backend/) | Rotas prontas, falta publicar |
+| **Pedro** | Front-end (web) | [docs/pedro-front.md](docs/pedro-front.md) | [`frontend/`](frontend/) | Publicado na Vercel |
 
 Os três: [contrato da API](docs/contrato-api.md) e [relatório com estratégia e prazos](docs/relatorio.md).
 
