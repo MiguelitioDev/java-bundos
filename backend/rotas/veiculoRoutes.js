@@ -11,14 +11,14 @@ const {
 router.get("/", veiculoControl.listarVeiculos);
 
 router.put(
-  "/posicao",
+  "/:id/posicao",
   autenticar,
   somenteMotorista,
   veiculoControl.atualizarPosicao,
 );
 
-router.put(
-  "/encerrar",
+router.delete(
+  "/:id/posicao",
   autenticar,
   somenteMotorista,
   veiculoControl.encerrarCompartilhamento,
